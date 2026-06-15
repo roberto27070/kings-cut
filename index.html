@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kings Cut Barbershop</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #181818;
+      --border: #2a2a2a;
+      --gold: #c9a84c;
+      --gold-light: #e4c77b;
+      --gold-dim: rgba(201, 168, 76, 0.15);
+      --text: #f0ece4;
+      --muted: #888880;
+      --radius: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Georgia, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ─── DECORATIVE DIVIDER ─── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+    .divider span { color: var(--gold); font-size: 1.1rem; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6%;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .nav-logo .wordmark {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav-logo .tagline-nav {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    .nav-book {
+      background: var(--gold);
+      color: #000 !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .nav-book:hover { background: var(--gold-light) !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 6%;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,10,10,0.97) 45%, rgba(10,10,10,0.6) 100%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 30px,
+          rgba(201,168,76,0.025) 30px,
+          rgba(201,168,76,0.025) 31px
+        );
+    }
+
+    .hero-orb {
+      position: absolute;
+      right: 10%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(201,168,76,0.12),
+        rgba(201,168,76,0.04) 50%,
+        transparent 70%);
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .hero-orb::before {
+      content: '✂';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 9rem;
+      opacity: 0.07;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 640px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.6rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-eyebrow span {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+    }
+    h1 .king { color: var(--gold); }
+    h1 .cut { color: var(--text); }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 2.8rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-gold { background: var(--gold); color: #000; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-trust {
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .trust-item .num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .trust-item .label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 6%; }
+
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-top: 0.8rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--bg2); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .service-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+    .service-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+    /* ─── PRICING ─── */
+    #pricing { background: var(--bg); }
+
+    .pricing-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.35); }
+
+    .pricing-card.featured {
+      border-color: var(--gold);
+      position: relative;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #000;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 1.2rem;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .pricing-head {
+      padding: 2.2rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-head h3 {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 0.3rem; }
+    .currency { font-size: 1.2rem; color: var(--muted); margin-top: 0.2rem; }
+    .price-num { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--text); }
+    .price-dur { color: var(--muted); font-size: 0.85rem; }
+    .pricing-head p { color: var(--muted); font-size: 0.88rem; margin-top: 0.6rem; }
+
+    .pricing-items { padding: 1.8rem 2rem; }
+    .pricing-items ul { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .pricing-items li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .pricing-items li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .pricing-footer {
+      padding: 0 2rem 2rem;
+    }
+
+    /* ─── MENU TABLE ─── */
+    .menu-section {
+      max-width: 700px;
+      margin: 3rem auto 0;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .menu-header {
+      padding: 1.2rem 2rem;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: var(--bg3); }
+    .menu-item-name { font-size: 0.95rem; }
+    .menu-item-price {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* ─── ABOUT STRIP ─── */
+    #about {
+      background: var(--bg2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 400px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-visual .big-icon {
+      font-size: 8rem;
+      opacity: 0.18;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      background: var(--gold);
+      color: #000;
+      border-radius: 8px;
+      padding: 1rem 1.4rem;
+    }
+    .about-badge .num {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .about-badge .txt {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .about-content .section-eyebrow { text-align: left; }
+    .about-content .section-title { text-align: left; }
+    .about-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-top: 1.2rem;
+    }
+    .about-list {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .about-list-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .about-list-item::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 0.55rem;
+    }
+    .about-cta { margin-top: 2.2rem; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--bg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+    .info-block h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .info-block p, .info-block a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      text-decoration: none;
+    }
+    .info-block a:hover { color: var(--gold); }
+
+    .hours-table { display: flex; flex-direction: column; gap: 0.4rem; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .hours-row span:first-child { color: var(--text); }
+
+    .contact-form {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .contact-form h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .contact-form .form-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.8rem;
+    }
+    .form-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    label { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    select { cursor: pointer; }
+    textarea { resize: vertical; min-height: 110px; }
+
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.5rem;
+    }
+
+    /* ─── MAP PLACEHOLDER ─── */
+    .map-block {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      gap: 0.6rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border);
+      padding: 3rem 6% 2rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand .wordmark {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      max-width: 240px;
+    }
+
+    .footer-links h5 {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p { color: var(--muted); font-size: 0.8rem; }
+    .social-row { display: flex; gap: 1.2rem; }
+    .social-row a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .social-row a:hover { color: var(--gold); }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: #1a1400;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 1rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 200;
+      font-weight: 600;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      #about {
+        grid-template-columns: 1fr;
+        padding: 4rem 6%;
+        gap: 2.5rem;
+      }
+      .about-visual { height: 240px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="wordmark">Kings Cut</span>
+    <span class="tagline-nav">Premium Barbershop</span>
+  </a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span>Premium Barbershop</span></div>
+    <h1>
+      <span class="king">Kings</span><br />
+      <span class="cut">Cut.</span>
+    </h1>
+    <p class="hero-desc">
+      Where every client is treated like royalty. Precision cuts,
+      classic shaves, and expert grooming — crafted for the modern gentleman.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-gold">Book Appointment</a>
+      <a href="#services" class="btn btn-ghost">Our Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="num">12+</div>
+        <div class="label">Years Experience</div>
+      </div>
+      <div class="trust-item">
+        <div class="num">5,000+</div>
+        <div class="label">Happy Clients</div>
+      </div>
+      <div class="trust-item">
+        <div class="num">4.9★</div>
+        <div class="label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="section-header">
+    <div class="divider"><span>✦</span></div>
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Every service delivered with precision, care, and decades of expertise.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <h3>Classic Haircut</h3>
+      <p>A timeless cut tailored to your face shape and style. Includes wash, cut, and blowdry finish.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪒</div>
+      <h3>Hot Towel Shave</h3>
+      <p>The signature Kings Cut experience. Straight razor shave with hot towels, pre-shave oil, and aftercare balm.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👑</div>
+      <h3>Beard Sculpt</h3>
+      <p>Expert beard shaping, trimming, and lining to keep your beard sharp and well-groomed.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💈</div>
+      <h3>Fade &amp; Taper</h3>
+      <p>Clean, precision fades from skin to any length. Bald, low, mid, and high fades available.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧴</div>
+      <h3>Scalp Treatment</h3>
+      <p>Deep conditioning scalp massage with premium oils to promote healthy hair growth and relaxation.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎩</div>
+      <h3>The Full King</h3>
+      <p>Our signature package: haircut, beard sculpt, hot towel shave, and scalp treatment. Full luxury experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="section-header">
+    <div class="divider"><span>✦</span></div>
+    <div class="section-eyebrow">Transparent Pricing</div>
+    <h2 class="section-title">Our Packages</h2>
+    <p class="section-sub">No hidden fees. Choose the package that fits your needs.</p>
+  </div>
+
+  <div class="pricing-wrapper">
+    <!-- Basic -->
+    <div class="pricing-card">
+      <div class="pricing-head">
+        <h3>Essential</h3>
+        <div class="price-row">
+          <span class="currency">$</span>
+          <span class="price-num">25</span>
+        </div>
+        <p>Clean, sharp, and simple. Perfect for a regular maintenance cut.</p>
+      </div>
+      <div class="pricing-items">
+        <ul>
+          <li>Classic Haircut</li>
+          <li>Style &amp; Blowdry</li>
+          <li>Neck Line Cleanup</li>
+          <li>Hot Towel Finish</li>
+        </ul>
+      </div>
+      <div class="pricing-footer">
+        <a href="#contact" class="btn btn-ghost" style="width:100%; justify-content:center;">Book Essential</a>
+      </div>
+    </div>
+
+    <!-- Featured -->
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-head">
+        <h3>Royal Cut</h3>
+        <div class="price-row">
+          <span class="currency">$</span>
+          <span class="price-num">45</span>
+        </div>
+        <p>The complete grooming package. Our most booked service.</p>
+      </div>
+      <div class="pricing-items">
+        <ul>
+          <li>Haircut &amp; Fade / Taper</li>
+          <li>Beard Sculpt &amp; Line-up</li>
+          <li>Hot Towel Shave</li>
+          <li>Style &amp; Finish</li>
+          <li>Complimentary Beverage</li>
+        </ul>
+      </div>
+      <div class="pricing-footer">
+        <a href="#contact" class="btn btn-gold" style="width:100%; justify-content:center;">Book Royal Cut</a>
+      </div>
+    </div>
+
+    <!-- Premium -->
+    <div class="pricing-card">
+      <div class="pricing-head">
+        <h3>Full King</h3>
+        <div class="price-row">
+          <span class="currency">$</span>
+          <span class="price-num">75</span>
+        </div>
+        <p>The ultimate Kings Cut experience. Pure luxury, head to toe.</p>
+      </div>
+      <div class="pricing-items">
+        <ul>
+          <li>Everything in Royal Cut</li>
+          <li>Scalp Treatment &amp; Massage</li>
+          <li>Deep Conditioning Treatment</li>
+          <li>Premium Aftercare Products</li>
+          <li>Priority Booking</li>
+        </ul>
+      </div>
+      <div class="pricing-footer">
+        <a href="#contact" class="btn btn-ghost" style="width:100%; justify-content:center;">Book Full King</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- À La Carte Menu -->
+  <div class="menu-section">
+    <div class="menu-header">À La Carte Menu</div>
+    <div class="menu-item"><span class="menu-item-name">Classic Haircut</span><span class="menu-item-price">$25</span></div>
+    <div class="menu-item"><span class="menu-item-name">Kids Cut (under 12)</span><span class="menu-item-price">$18</span></div>
+    <div class="menu-item"><span class="menu-item-name">Senior Cut</span><span class="menu-item-price">$20</span></div>
+    <div class="menu-item"><span class="menu-item-name">Beard Trim &amp; Shape</span><span class="menu-item-price">$20</span></div>
+    <div class="menu-item"><span class="menu-item-name">Hot Towel Shave</span><span class="menu-item-price">$30</span></div>
+    <div class="menu-item"><span class="menu-item-name">Scalp Treatment</span><span class="menu-item-price">$22</span></div>
+    <div class="menu-item"><span class="menu-item-name">Neck &amp; Line Cleanup</span><span class="menu-item-price">$10</span></div>
+    <div class="menu-item"><span class="menu-item-name">Hair Color / Gray Blending</span><span class="menu-item-price">From $40</span></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-visual">
+    <span class="big-icon">✂</span>
+    <div class="about-badge">
+      <div class="num">12</div>
+      <div class="txt">Years of<br/>Excellence</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="section-title">Craftsmanship<br/>Since 2012</h2>
+    <p>Kings Cut was founded on a single belief: every man deserves a great barbershop experience. We combine traditional techniques with modern style to give you a cut that turns heads.</p>
+    <p>Our team of master barbers brings decades of combined experience. Whether you're after a sharp fade, a classic taper, or a full grooming session — you're in expert hands.</p>
+    <div class="about-list">
+      <div class="about-list-item">Master-certified barbers with 10+ years experience</div>
+      <div class="about-list-item">Premium product lines: Reuzel, American Crew &amp; more</div>
+      <div class="about-list-item">Sanitary, single-use tools for every client</div>
+      <div class="about-list-item">Walk-ins welcome — appointments always prioritized</div>
+    </div>
+    <div class="about-cta">
+      <a href="#contact" class="btn btn-gold">Book Your Seat</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="section-header">
+    <div class="divider"><span>✦</span></div>
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Book an Appointment</h2>
+    <p class="section-sub">Walk-ins welcome. Appointments give you priority seating.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="info-block">
+        <h4>Location</h4>
+        <p>142 Crown Street<br/>Downtown, New York<br/>NY 10001</p>
+        <div class="map-block" style="margin-top:0.8rem">
+          <span>📍</span> 142 Crown Street, New York
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h4>Hours</h4>
+        <div class="hours-table">
+          <div class="hours-row"><span>Monday – Friday</span><span>9:00 AM – 8:00 PM</span></div>
+          <div class="hours-row"><span>Saturday</span><span>8:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span>Sunday</span><span>10:00 AM – 4:00 PM</span></div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h4>Contact</h4>
+        <p>
+          <a href="tel:+12125550182">📞 (212) 555-0182</a><br/>
+          <a href="mailto:hello@kingscut.com">✉ hello@kingscut.com</a>
+        </p>
+      </div>
+
+      <div class="info-block">
+        <h4>Follow Us</h4>
+        <div class="social-row">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Request a Booking</h3>
+      <p class="form-sub">Fill in the form and we'll confirm your slot within 2 hours.</p>
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div>
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="John" required />
+            </div>
+            <div>
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="(212) 555-0100" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="john@email.com" required />
+            </div>
+          </div>
+          <div>
+            <label for="service">Service</label>
+            <select id="service">
+              <option value="">— Select a service —</option>
+              <option>Essential Package – $25</option>
+              <option>Royal Cut Package – $45</option>
+              <option>Full King Package – $75</option>
+              <option>Classic Haircut – $25</option>
+              <option>Hot Towel Shave – $30</option>
+              <option>Beard Sculpt – $20</option>
+              <option>Scalp Treatment – $22</option>
+              <option>À La Carte / Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Preferred Date &amp; Time</label>
+            <input type="datetime-local" id="date" />
+          </div>
+          <div>
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" placeholder="Any preferences, specific styles, or questions..."></textarea>
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="btn btn-gold">Confirm Booking →</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="wordmark">Kings Cut</div>
+      <p>Premium barbershop serving the New York gentleman since 2012. Where every client leaves a king.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+12125550182">(212) 555-0182</a></li>
+        <li><a href="mailto:hello@kingscut.com">hello@kingscut.com</a></li>
+        <li><a href="#">142 Crown Street, NY</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Kings Cut Barbershop. All rights reserved.</p>
+    <div class="social-row">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast">✓ Booking request sent! We'll confirm within 2 hours.</div>
+
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    this.reset();
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
